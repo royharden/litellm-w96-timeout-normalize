@@ -18,7 +18,8 @@ fi
 pin=5d5e3685c1d52841082c199a88f8190f35e7be9b
 export GIT_OPTIONAL_LOCKS=0
 check_git() {
-    git -c "safe.directory=$upstream" -C "$upstream" "$@"
+    git -c "safe.directory=$upstream" -c core.autocrlf=true \
+        -c core.checkStat=minimal -c core.trustctime=false -C "$upstream" "$@"
 }
 if [ "$(check_git rev-parse HEAD)" != "$pin" ] ||
    [ "$(check_git remote get-url origin)" != https://github.com/BerriAI/litellm.git ] ||
