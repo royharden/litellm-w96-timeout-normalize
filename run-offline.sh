@@ -26,7 +26,8 @@ if [ "$(check_git rev-parse HEAD)" != "$pin" ] ||
     echo "Expected a detached BerriAI/litellm checkout at $pin." >&2
     exit 2
 fi
-if [ -n "$(check_git status --porcelain --untracked-files=normal -- litellm pyproject.toml)" ]; then
+source_status=$(check_git status --porcelain --untracked-files=normal -- litellm pyproject.toml)
+if [ -n "$source_status" ]; then
     echo "The pinned package source or package metadata differs from the checkout." >&2
     exit 2
 fi
